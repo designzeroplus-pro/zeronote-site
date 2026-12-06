@@ -57,6 +57,34 @@
   status = 301
   force = true
 
+# 확장자 없는 예전 주소(Netlify가 index.html을 그대로 보여 주던 주소)
+[[redirects]]
+  from = "/index"
+  to = "https://zeronote-app.vercel.app/"
+  status = 301
+  force = true
+
+# 확장자 없는 예전 주소(Netlify가 download.html을 그대로 보여 주던 주소)
+[[redirects]]
+  from = "/download"
+  to = "https://zeronote-app.vercel.app/download.html"
+  status = 301
+  force = true
+
+# 확장자 없는 예전 주소(Netlify가 privacy.html을 그대로 보여 주던 주소)
+[[redirects]]
+  from = "/privacy"
+  to = "https://zeronote-app.vercel.app/privacy.html"
+  status = 301
+  force = true
+
+# 확장자 없는 예전 주소(Netlify가 changelog.html을 그대로 보여 주던 주소)
+[[redirects]]
+  from = "/changelog"
+  to = "https://zeronote-app.vercel.app/changelog.html"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/assets/*"
   to = "https://zeronote-app.vercel.app/assets/:splat"
