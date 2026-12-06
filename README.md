@@ -9,4 +9,9 @@ ZeroNote 랜딩 페이지와 다운로드 페이지입니다. `main` 브랜치�
 
 Vercel은 빌드할 때 공개 GitHub 릴리스로 변경 기록을 갱신합니다. 릴리스가 바뀌면 `Refresh release notes on Vercel` 워크플로가 `VERCEL_RELEASE_DEPLOY_HOOK` 저장소 시크릿으로 `main`을 다시 빌드합니다. 로컬에서는 `npm ci` 후 `npm run build`로 확인할 수 있습니다.
 
-이전 Netlify 주소는 같은 페이지의 Vercel 주소로 이동합니다. 설치된 앱의 Slack 로그인 콜백은 기존 주소를 사용하며, 이전 주소의 규칙을 수정할 때만 `Update legacy Netlify routes`를 실행합니다.
+이전 Netlify 주소는 같은 페이지의 Vercel 주소로 이동합니다. 이전 주소의 규칙을 수정할 때만 `Update legacy Netlify routes`를 실행합니다.
+
+Slack "로그인으로 연결" 콜백(`/oauth/slack/callback`)은 두 곳에 있습니다.
+- Vercel: `api/slack-callback.js`. 새 버전 앱이 씁니다. Vercel 프로젝트 환경변수 `SLACK_CLIENT_SECRET`이 필요합니다.
+- Netlify: `netlify/functions/slack-callback.mjs`. Netlify 주소를 쓰는 예전 앱을 위해 남겨 둡니다.
+Slack 앱 설정의 Redirect URLs에는 두 주소가 모두 등록되어 있어야 합니다.
