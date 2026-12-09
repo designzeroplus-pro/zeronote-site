@@ -12,12 +12,33 @@
           "value": "public, max-age=3600"
         }
       ]
+    },
+    {
+      "source": "/dashboard(.html)?",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        }
+      ]
     }
   ],
   "rewrites": [
     {
       "source": "/oauth/slack/callback",
       "destination": "/api/slack-callback"
+    },
+    {
+      "source": "/dashboard",
+      "destination": "/dashboard.html"
     }
   ]
 }

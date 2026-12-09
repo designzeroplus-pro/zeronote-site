@@ -43,6 +43,6 @@ for (const release of releases) {
 
 await rm(output, { recursive: true, force: true })
 await mkdir(output)
-const publicFiles = ['index.html', 'download.html', 'privacy.html', 'robots.txt', 'sitemap.xml', 'llms.txt', 'assets']
+const publicFiles = ['index.html', 'download.html', 'privacy.html', 'dashboard.html', 'robots.txt', 'sitemap.xml', 'llms.txt', 'assets']
 await Promise.all(publicFiles.map(name => cp(new URL(`../${name}`, import.meta.url), new URL(name, output), { recursive: true })))
 await writeFile(new URL('changelog.html', output), changelog.replace(marker, `${marker}\n${articles.join('\n')}`))

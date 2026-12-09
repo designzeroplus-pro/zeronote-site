@@ -15,3 +15,10 @@ Slack "로그인으로 연결" 콜백(`/oauth/slack/callback`)은 두 곳에 있
 - Vercel: `api/slack-callback.js`. 새 버전 앱이 씁니다. Vercel 프로젝트 환경변수 `SLACK_CLIENT_SECRET`이 필요합니다.
 - Netlify: `netlify/functions/slack-callback.mjs`. Netlify 주소를 쓰는 예전 앱을 위해 남겨 둡니다.
 Slack 앱 설정의 Redirect URLs에는 두 주소가 모두 등록되어 있어야 합니다.
+
+운영자 대시보드(`/dashboard`)는 PostHog와 GitHub 릴리스의 숫자를 한 화면에 모아 보여 줍니다. 검색에는 노출하지 않습니다.
+- 화면: `dashboard.html`, `assets/dashboard.js`, `assets/dashboard.css`. GitHub 다운로드 수는 브라우저가 GitHub API에서 직접 받습니다.
+- 데이터: `api/dashboard.js`. Vercel 프로젝트 환경변수 두 개가 필요합니다.
+  - `DASHBOARD_PASSWORD`: 대시보드 비밀번호. 바꾸면 기존 로그인이 모두 풀립니다.
+  - `POSTHOG_PERSONAL_API_KEY`: PostHog 개인 API 키. Query 읽기 권한만 주고 프로젝트 742110으로 한정합니다.
+- 앱 지표에서는 PostHog 사람 속성 `$internal_or_test_user`가 `true`인 설치를 뺍니다. 새 테스트 기기도 PostHog에서 같은 속성을 붙이면 빠집니다.

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="color-scheme" content="only light" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <title>ZeroNote 대시보드</title>
+  <meta name="theme-color" content="#f5f5f5" />
+  <link rel="icon" href="assets/icon.svg?v=4" type="image/svg+xml" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="assets/styles.css?v=5" />
+  <link rel="stylesheet" href="assets/dashboard.css?v=1" />
+</head>
+<body class="dash">
+  <header class="dash-top wrap">
+    <a class="logo" href="./" aria-label="ZeroNote 홈">
+      <img class="logo-mark" src="assets/icon.svg?v=4" alt="" width="24" height="24" />
+      ZeroNote
+    </a>
+    <span class="dash-badge">대시보드</span>
+    <button class="btn btn-light btn-sm" id="logout" type="button" hidden>로그아웃</button>
+  </header>
+
+  <main class="wrap">
+    <section class="dash-login" id="login" hidden>
+      <form id="login-form">
+        <h1>대시보드</h1>
+        <p>운영자만 볼 수 있는 페이지입니다.</p>
+        <label class="sr-only" for="password">비밀번호</label>
+        <input id="password" type="password" autocomplete="current-password" placeholder="비밀번호" required />
+        <button class="btn btn-dark" type="submit">들어가기</button>
+        <p class="dash-error" id="login-error" role="alert"></p>
+      </form>
+    </section>
+
+    <section id="board" hidden>
+      <div class="dash-filters" role="group" aria-label="보기 설정">
+        <div class="seg" role="radiogroup" aria-label="기간">
+          <button type="button" role="radio" data-days="7">최근 7일</button>
+          <button type="button" role="radio" data-days="30">최근 30일</button>
+          <button type="button" role="radio" data-days="90">최근 90일</button>
+        </div>
+        <label class="check"><input type="checkbox" id="internal" /> 내 사용 포함</label>
+        <button class="btn btn-light btn-sm" id="refresh" type="button">새로고침</button>
+        <span class="dash-updated" id="updated" aria-live="polite"></span>
+      </div>
+      <p class="dash-error" id="board-error" role="alert"></p>
+
+      <div class="dash-body">
+        <h2 class="dash-h">홈페이지</h2>
+        <p class="dash-sub">검색 로봇은 빼고 셉니다. 방문은 브라우저 탭 단위라 같은 사람이 여러 번 셀 수 있고, 내 방문도 섞여 있습니다.</p>
+        <div class="kpis" id="site-kpis"></div>
+        <div class="grid">
+          <figure class="dcard span-2">
+            <h3>날짜별 방문</h3>
+            <p class="card-sub">막대에 마우스를 올리면 그날의 다운로드 클릭도 보입니다</p>
+            <div class="chart" id="site-chart"></div>
+          </figure>
+          <section class="dcard">
+            <h3>유입 경로</h3>
+            <p class="card-sub">방문 수. 홍보 링크에 utm_source를 붙이면 따로 잡힙니다</p>
+            <ol class="rank" id="referrers"></ol>
+          </section>
+          <section class="dcard">
+            <h3>많이 본 페이지</h3>
+            <p class="card-sub">페이지 조회 수</p>
+            <ol class="rank" id="pages"></ol>
+          </section>
+        </div>
+
+        <h2 class="dash-h">앱</h2>
+        <p class="dash-sub">0.5.1부터, 익명 통계에 동의한 사용자만 셉니다. 업데이트로 넘어온 사용자는 '새 설치'에 들어가지 않습니다.</p>
+        <p class="dash-note" id="app-empty" hidden>이 기간에 기록된 앱 사용자가 아직 없습니다. 내 테스트 기록은 '내 사용 포함'을 켜면 보입니다.</p>
+        <div class="kpis" id="app-kpis"></div>
+        <div class="grid">
+          <figure class="dcard span-2">
+            <h3>날짜별 활성 사용자</h3>
+            <p class="card-sub">그날 앱을 쓴 설치 수 (하루 한 번 셈)</p>
+            <div class="chart" id="app-chart"></div>
+          </figure>
+          <section class="dcard">
+            <h3>설치 후 7일 안에 해 본 일</h3>
+            <p class="card-sub">이 기간에 새로 설치한 사용자 기준, 순서와 관계없이 셉니다</p>
+            <ol class="rank" id="funnel"></ol>
+          </section>
+          <section class="dcard">
+            <h3>버전별 활성 사용자</h3>
+            <p class="card-sub">새 버전으로 얼마나 업데이트했는지</p>
+            <ol class="rank" id="versions"></ol>
+          </section>
+          <section class="dcard">
+            <h3>운영체제</h3>
+            <p class="card-sub">활성 사용자 수</p>
+            <ol class="rank" id="os"></ol>
+          </section>
+          <section class="dcard">
+            <h3>요약 실패 원인</h3>
+            <p class="card-sub">요약 엔진 · 오류 종류별 횟수</p>
+            <ol class="rank" id="failures"></ol>
+          </section>
+        </div>
+
+        <h2 class="dash-h">GitHub 설치 파일 다운로드</h2>
+        <p class="dash-sub">릴리스가 올라온 뒤 누적된 수입니다. 앱 안 업데이트와 테스트로 받은 횟수도 들어 있습니다.</p>
+        <section class="dcard">
+          <div class="table-wrap" id="github"></div>
+        </section>
+      </div>
+
+      <footer class="dash-foot">
+        <ul>
+          <li>날짜는 한국 시간 기준이고, 기간에는 오늘이 들어갑니다. 증감은 바로 앞 같은 길이의 기간과 비교합니다.</li>
+          <li>'내 사용'은 PostHog에서 내부·테스트 사용자로 표시한 설치입니다. 새 테스트 기기는 PostHog 사람 목록에서 같은 표시를 붙이면 빠집니다.</li>
+          <li>데이터는 5분 동안 저장해 두고 씁니다. 바로 다시 받으려면 새로고침을 누르세요.</li>
+        </ul>
+      </footer>
+    </section>
+  </main>
+
+  <div class="tip" id="tip" role="tooltip" hidden></div>
+  <script type="module" src="assets/dashboard.js?v=1"></script>
+</body>
+</html>
